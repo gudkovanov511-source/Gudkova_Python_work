@@ -13,11 +13,17 @@ class CheckoutPage:
         self.driver = driver
         self.wait = WebDriverWait(self.driver, 10)
 
-    # Вводит данные, необходимые для оформления заказа
     @allure.step(
             "Вводим {name}, {surname}, {postal_code} для оформления заказа"
             )
     def fill_info(self, name: str, surname: str, postal_code: str) -> None:
+        """
+        Метод вводит данные потребителя, необходимые для оформления заказа
+
+        :param name: Имя потребителя (строка)
+        :param surname: Фамилия потребителя (строка)
+        :param postal_code: Почтовый индекс (строка)
+        """
         fields = {
             "first-name": name,
             "last-name": surname,
@@ -29,16 +35,24 @@ class CheckoutPage:
             element.clear()
             element.send_keys(value)
 
-    # Нажимает кнопку "continue" для сохранения данных и
-    # продолжения оформления покупки
     @allure.step("Нажимаем на кнопку 'continue' для сохранения данных")
     def click_continue(self) -> None:
+        """
+        Метод нажимает на кнопку 'continue' для сохранения данных и
+        продолжения дальнейшего оформления покупки
+
+        :return: None
+        """
         self.wait.until(EC.element_to_be_clickable(
             (By.ID, "continue"))).click()
 
-    # Получает итоговую сумму для оплаты товаров в корзине
     @allure.step("Получаем итоговую сумму покупки")
     def get_total(self) -> str:
+        """
+        Метод получает итоговую сумму к оплате на странице оформления заказа.
+
+        :return: Текст с итоговой суммой (str)
+        """
         total_element = self.wait.until(EC.visibility_of_element_located(
             self.SUMMARUTOTAL))
         self.driver.execute_script(
